@@ -45,6 +45,6 @@ Le PRX se charge maintenant avant le démarrage du jeu via le Plugin Loader Gold
 
 ### Chargement avec GTA V via GoldHEN
 
-GoldHEN Plugin Loader peut charger un plugin pour un Title ID spécifique avant le démarrage du jeu. Après avoir installé `SENTINEL.prx` dans `/data/GoldHEN/plugins/`, ajoute le contenu de [`docs/SENTINEL.plugins.ini.example`](./docs/SENTINEL.plugins.ini.example) à `/data/GoldHEN/plugins.ini`, en remplaçant `CUSAxxxxx` par le Title ID exact de ta copie de GTA V. Active aussi le chargement des plugins dans le menu GoldHEN.
+GoldHEN Plugin Loader peut charger un plugin pour un Title ID spécifique avant le démarrage du jeu. Après avoir installé `SENTINEL.prx` dans `/data/GoldHEN/plugins/`, ajoute le contenu de [`docs/SENTINEL.plugins.ini.example`](./docs/SENTINEL.plugins.ini.example) à `/data/GoldHEN/plugins.ini`. L’exemple fourni cible `CUSA00411` ; vérifie qu’il correspond bien à ta copie de GTA V. Active aussi le chargement des plugins dans le menu GoldHEN.
 
 Le PRX récupère le Title ID du processus pendant `plugin_load` et affiche alors une notification « SENTINEL lance (TITLE ID) ». Le plugin ne se charge que si la section Title ID correspond ; ne place pas son chemin dans `[default]`. L’interface de jeu et le raccourci L1 + R1 restent ceux du script Lua, pas du PRX natif.
