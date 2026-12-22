@@ -41,7 +41,7 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang lld llvm make file zip
+          sudo apt-get install -y clang lld llvm make file zip libc6-dev
 
       # Le dépôt officiel fournit le compilateur/linker spécifiques à la PS4.
       - name: Checkout OpenOrbis toolchain
@@ -76,7 +76,7 @@ jobs:
           #define GIT_NUM 0
           #define BUILD_DATE "CI"
           EOF
-          make -C "$GOLDHEN_SDK" clean all
+          CPATH=/usr/include/x86_64-linux-gnu make -C "$GOLDHEN_SDK" clean all
 
       # Compile uniquement le code réel du projet natif SENTINEL.
       - name: Build native PRX
