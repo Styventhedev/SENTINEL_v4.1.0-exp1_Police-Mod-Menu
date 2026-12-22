@@ -339,11 +339,11 @@ local I = { state = {} }
 
 local BUTTONS = {
     up = { 172, 188 }, down = { 173, 187 }, left = { 174, 189 }, right = { 175, 190 },
-    accept = { 176, 201 }, back = { 177, 202 }, l1 = { 37, 205 },
+    accept = { 176, 201 }, back = { 177, 202 },     l1 = { 37, 205 }, r1 = { 44, 206 },
 }
 local REPEAT = { up = true, down = true, left = true, right = true }
 -- Actions du jeu coupées quand le menu est ouvert (la conduite et la caméra restent actives)
-local MENU_BLOCK = { 19, 20, 21, 22, 27, 45, 46, 51, 52, 73, 74, 80, 85, 140, 141, 142, 143, 172, 173, 174, 175, 176, 177 }
+local MENU_BLOCK = { 19, 20, 21, 22, 27, 44, 45, 46, 51, 52, 73, 74, 80, 85, 140, 141, 142, 143, 172, 173, 174, 175, 176, 177, 206 }
 
 local function down(ids)
     for _, id in ipairs(ids) do
@@ -378,7 +378,7 @@ function I.update(now, menuOpen)
         if any then for _, s in pairs(I.state) do s.hit = false end else I.wait = false end
     end
     if menuOpen then I.block(MENU_BLOCK)
-    elseif I.state.l1.down then I.block({ 52, 85, 174 }) end
+    elseif I.state.l1.down then I.block({ 44, 52, 85, 206 }) end
 end
 
 function I.hit(name)
@@ -388,8 +388,8 @@ function I.hit(name)
 end
 
 function I.menuCombo(now)
-    local l1, left = I.state.l1, I.state.left
-    return l1 and l1.down and now - l1.since >= C.input.holdL1Ms and I.hit("left") and left.down
+    local l1, r1 = I.state.l1, I.state.r1
+    return l1 and l1.down and now - l1.since >= C.input.holdL1Ms and I.hit("r1") and r1.down
 end
 
 return I
@@ -2155,7 +2155,7 @@ function X.tick(ctx, now)
         U.objective(s.lost and "Tu le perds, accélère !" or "Suis le véhicule et force-le à s'arrêter (" .. math.floor(s.distance or 0) .. " m)")
         if not ctx.hint and now - s.chaseStart > 15000 then
             ctx.hint = true
-            D.say("Tu peux demander des renforts dans le menu (L1 + gauche).")
+            D.say("Tu peux demander des renforts dans le menu (L1 + R1).")
         end
     elseif s.mode == "flee_foot" then
         U.objective("Il fuit à pied : vise-le, taser ou rattrape-le")
@@ -3033,7 +3033,7 @@ local function boot()
         return N.log("Script désactivé : le groupe Noyau est incomplet (voir ci-dessus).")
     end
     G.load()
-    U.notify(C.name .. " " .. C.version .. " prêt. L1 + flèche gauche ouvre le menu.")
+    U.notify(C.name .. " " .. C.version .. " lancé ! L1 + R1 ouvre le menu.")
 end
 
 local function shutdown()

@@ -23,13 +23,21 @@ L.execute('''
 function run(k) for i=1,k do T=T+50; onFrame() end end
 function press(id) keys[id]=true; run(1); keys[id]=nil; run(2) end
 run(20)
+keys[37]=true; run(6); press(44); keys[37]=nil; run(3)
+local menuSeen, startupSeen = false, false
+for text in pairs(SEEN) do
+  if text:find("SENTINEL  /", 1, true) then menuSeen = true end
+  if text:find("lancé ! L1 + R1 ouvre le menu.", 1, true) then startupSeen = true end
+end
+assert(menuSeen, "L1 + R1 did not open the menu")
+assert(startupSeen, "startup notification missing")
+press(177)
 local c=0 for _ in pairs(ents) do c=c+1 end; print("PNJ", c)
 press(175); press(176); run(3)  -- accueil
 for _,p in ipairs({{448.4,-973.2,30.7},{440,-986,30.7},{452.6,-992.8,30.7},{438,-994,30.7},{443,-975.5,30.7},{459.6,-994.2,24.9},{468,-996,24.9},{454.6,-1017.4,28.4},{434,-981.9,30.7}}) do
   press(177); press(177); pos=p; run(3); press(175); run(5); for i=1,3 do press(173) end; press(177) end
-keys[37]=true; run(6); press(174); keys[37]=nil; press(176); run(3)
 pos={0,0,0}; run(40); c=0 for _ in pairs(ents) do c=c+1 end; print("PNJ apres depart", c)
 onShutdown(); print("ERREUR", ERR)
 ''')
-L.execute('''for _,t in ipairs({"ACCUEIL — MISSION ROW","COMMISSAIRE","BRIEFING","VESTIAIRE","BUREAUX","RADIO","CELLULES (registre)","INTERROGATOIRE (simulé)","VÉHICULES","ENTRÉE","MENU PRINCIPAL  -  RECRUE"}) do
+L.execute('''for _,t in ipairs({"ACCUEIL — MISSION ROW","COMMISSAIRE","BRIEFING","VESTIAIRE","BUREAUX","RADIO","CELLULES (registre)","INTERROGATOIRE (simulé)","VÉHICULES","ENTRÉE","SENTINEL  /  RECRUE"}) do
  local ok=false for s in pairs(SEEN) do if s:find(t,1,true) then ok=true end end print(ok,t) end''')

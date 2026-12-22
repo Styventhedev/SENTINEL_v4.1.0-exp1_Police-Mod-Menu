@@ -8,13 +8,15 @@
 3. Charger le script avec le runtime. Les chemins et signatures de l'adaptateur doivent correspondre à sa documentation.
 
 ## Menu
-Ouverture : maintenir L1 puis appuyer sur gauche (combinaison héritée du projet).
+Ouverture : maintenir L1 puis appuyer sur R1.
 - Haut / bas : naviguer.
 - Gauche / droite : modifier une option réglable.
 - X : valider / ouvrir.
 - Rond : retour.
 
 Catégories : Joueur, Police / QG, service, missions, véhicules, renforts, radio, téléportation, monde, profil, statistiques et paramètres.
+
+Au chargement du script dans le runtime Lua, SENTINEL affiche une notification de démarrage et rappelle la combinaison L1 + R1.
 
 ## Nouvelles fonctions v4.1
 - Page Joueur : état santé/armure, restauration de santé, réglage ou retrait d'armure.

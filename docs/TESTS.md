@@ -2,6 +2,7 @@
 
 - `tests/test_adapter_contract.py` : test Python de contrat adaptateur (exécuter avec pytest).
 - `tests/test_simule.py` : simulation Lua via `lupa`; nécessite le module `lupa`.
+- La simulation vérifie la notification de démarrage SENTINEL et l'ouverture du menu avec L1 + R1.
 - Vérification statique des pages Joueur, Monde et Téléportation et des entrées de menu : effectuée lors de la préparation de l'archive.
 
 Non effectués : exécution du script Lua, tests PS4, tests Velora, LSO ou XeMoNet, vérification native par native dans chaque runtime.
