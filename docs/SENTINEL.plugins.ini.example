@@ -1,0 +1,5 @@
+; Append this section to /data/GoldHEN/plugins.ini.
+; Replace CUSAxxxxx with the Title ID shown for your installed GTA V version.
+; Do not put this entry in [default], or the plugin will load for every title.
+[CUSAxxxxx]
+/data/GoldHEN/plugins/SENTINEL.prx

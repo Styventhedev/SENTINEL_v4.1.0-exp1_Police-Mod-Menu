@@ -99,7 +99,8 @@ jobs:
           cp native/build/SENTINEL.prx dist/SENTINEL.prx
           cp README.md dist/README.txt
           cp docs/COMPATIBILITE.md dist/COMPATIBILITE.txt
-          zip -j dist/SENTINEL-v4.1.0-exp1.zip dist/SENTINEL.prx dist/README.txt dist/COMPATIBILITE.txt
+          cp docs/SENTINEL.plugins.ini.example dist/SENTINEL.plugins.ini.example
+          zip -j dist/SENTINEL-v4.1.0-exp1.zip dist/SENTINEL.prx dist/README.txt dist/COMPATIBILITE.txt dist/SENTINEL.plugins.ini.example
 
       # Publication séparée du PRX compilé.
       - name: Upload PRX artifact

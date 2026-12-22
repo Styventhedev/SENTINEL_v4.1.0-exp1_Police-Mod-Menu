@@ -16,7 +16,8 @@ Non effectués : exécution du script Lua, tests PS4, tests Velora, LSO ou XeMoN
 
 À valider sur PS4 :
 - chargement/déchargement du PRX ;
-- notification GoldHEN ;
+- notification GoldHEN au lancement du processus correspondant au Title ID configuré ;
+- chargement ciblé via `/data/GoldHEN/plugins.ini` (ne pas utiliser `[default]`) ;
 - `scePadRead` et ouverture du menu ;
 - rendu violet/noir ;
 - sauvegarde `/data/GoldHEN/plugins/SENTINEL.ini` ;
