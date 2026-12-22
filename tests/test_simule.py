@@ -23,11 +23,11 @@ L.execute('''
 function run(k) for i=1,k do T=T+50; onFrame() end end
 function press(id) keys[id]=true; run(1); keys[id]=nil; run(2) end
 run(20)
-keys[37]=true; run(6); press(44); keys[37]=nil; run(3)
+keys[37]=true; keys[44]=true; run(6); keys[37]=nil; keys[44]=nil; run(3)
 local menuSeen, startupSeen = false, false
 for text in pairs(SEEN) do
   if text:find("SENTINEL  /", 1, true) then menuSeen = true end
-  if text:find("lancé ! L1 + R1 ouvre le menu.", 1, true) then startupSeen = true end
+  if text:find("lancé ! Maintiens L1 + R1 pour ouvrir le menu.", 1, true) then startupSeen = true end
 end
 assert(menuSeen, "L1 + R1 did not open the menu")
 assert(startupSeen, "startup notification missing")

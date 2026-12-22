@@ -389,7 +389,7 @@ end
 
 function I.menuCombo(now)
     local l1, r1 = I.state.l1, I.state.r1
-    return l1 and l1.down and now - l1.since >= C.input.holdL1Ms and I.hit("r1") and r1.down
+    return l1 and l1.down and r1 and r1.down and now - l1.since >= C.input.holdL1Ms
 end
 
 return I
@@ -3033,7 +3033,7 @@ local function boot()
         return N.log("Script désactivé : le groupe Noyau est incomplet (voir ci-dessus).")
     end
     G.load()
-    U.notify(C.name .. " " .. C.version .. " lancé ! L1 + R1 ouvre le menu.")
+    U.notify(C.name .. " " .. C.version .. " lancé ! Maintiens L1 + R1 pour ouvrir le menu.")
 end
 
 local function shutdown()
