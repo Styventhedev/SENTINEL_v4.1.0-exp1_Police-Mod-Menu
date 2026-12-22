@@ -18,9 +18,11 @@ int main(void) {
     assert(sentinel_page_pop(&state));
     assert(state.page == SENTINEL_PAGE_MAIN);
 
-    sentinel_move(&state, 1);
     sentinel_activate(&state);
     assert(state.page == SENTINEL_PAGE_PLAYER);
+    assert(sentinel_page_pop(&state));
+    sentinel_move(&state, 1);
+    assert(state.selected[SENTINEL_PAGE_MAIN] == 1);
 
     return 0;
 }
