@@ -43,12 +43,18 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y clang lld llvm make file zip libc6-dev
 
-      # Le dépôt officiel fournit le compilateur/linker spécifiques à la PS4.
-      - name: Checkout OpenOrbis toolchain
-        uses: actions/checkout@v4
-        with:
-          repository: OpenOrbis/OpenOrbis-PS4-Toolchain
-          path: toolchain
+      # Le dépôt source ne contient pas les bibliothèques compilées : utiliser la release officielle.
+      - name: Install OpenOrbis toolchain release
+        run: |
+          archive="$RUNNER_TEMP/openorbis-toolchain.tar.gz"
+          curl --fail --location --silent --show-error \
+            https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/releases/download/v0.5.4/toolchain-llvm-18.tar.gz \
+            --output "$archive"
+          echo "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526  $archive" | sha256sum --check
+          mkdir -p "$OO_PS4_TOOLCHAIN"
+          tar -xzf "$archive" -C "$OO_PS4_TOOLCHAIN" --strip-components=2
+          test -f "$OO_PS4_TOOLCHAIN/link.x"
+          test -x "$OO_PS4_TOOLCHAIN/bin/linux/create-fself"
 
       # SDK GoldHEN utilisé pour les entrées plugin, le logging et les hooks.
       - name: Checkout GoldHEN plugin SDK
