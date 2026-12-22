@@ -22,7 +22,7 @@ local C = {
     runtime = { allowNetwork = false },
     name = "SENTINEL",
 
-    input = { holdL1Ms = 150, repeatDelayMs = 380, repeatMs = 110 },
+    input = { repeatDelayMs = 380, repeatMs = 110 },
 
     -- Réglages modifiables dans le menu (sauvegardés si le stockage fonctionne)
     options = {
@@ -387,9 +387,9 @@ function I.hit(name)
     return false
 end
 
-function I.menuCombo(now)
+function I.menuCombo()
     local l1, r1 = I.state.l1, I.state.r1
-    return l1 and l1.down and r1 and r1.down and now - l1.since >= C.input.holdL1Ms
+    return l1 and r1 and l1.down and r1.down and (l1.hit or r1.hit)
 end
 
 return I
@@ -3007,7 +3007,7 @@ local function frame()
     end
 
     I.update(now, Menu.isOpen())
-    if not Menu.isOpen() and I.menuCombo(now) then Menu.open(Pages.main) end
+    if not Menu.isOpen() and I.menuCombo() then Menu.open(Pages.main) end
     Headquarters.tick()
     E.tick(now)
     if S.on then S.tick(now) end
@@ -3033,7 +3033,7 @@ local function boot()
         return N.log("Script désactivé : le groupe Noyau est incomplet (voir ci-dessus).")
     end
     G.load()
-    U.notify(C.name .. " " .. C.version .. " lancé ! Maintiens L1 + R1 pour ouvrir le menu.")
+    U.notify(C.name .. " " .. C.version .. " lancé ! Appuie sur L1 + R1 pour ouvrir le menu.")
 end
 
 local function shutdown()
