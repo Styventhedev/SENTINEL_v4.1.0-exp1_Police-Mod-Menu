@@ -81,7 +81,7 @@ jobs:
       # Compile uniquement le code réel du projet natif SENTINEL.
       - name: Build native PRX
         run: |
-          make -C native clean all
+          CPATH=/usr/include/x86_64-linux-gnu make -C native clean all
           make -C native verify
 
       # Aucune archive n'est créée si le PRX est absent ou de taille nulle.
