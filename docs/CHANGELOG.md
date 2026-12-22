@@ -8,6 +8,7 @@
 - Version expérimentale : natives et compatibilité runtime à tester sur console.
 - La notification de démarrage rappelle explicitement que SENTINEL est lancé et indique le raccourci L1 + R1.
 - Ouverture du menu déplacée de L1 + flèche gauche à L1 + R1.
+- Les interventions lancées depuis une patrouille n'ajoutent plus de repère de carte à l'acceptation ; le lieu et la distance restent affichés.
 - Le PRX GoldHEN lit le Title ID du processus et notifie son chargement lorsque GoldHEN le lance pour le titre configuré.
 
 ## v4.0.0-exp2

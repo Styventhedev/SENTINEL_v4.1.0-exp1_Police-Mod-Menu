@@ -5,6 +5,7 @@ T,keys,pos=0,{}, {441.0,-981.9,30.7}
 local n=100; ents={}
 LOG=false
 SEEN={}
+BLIPS=0
 Velora={Print=function(m) if LOG then print(m) end if m:find("Erreur") then ERR=m end end, DeleteEntity=function(i) ents[i]=nil end}
 local F={GET_GAME_TIMER=function() return T end, PLAYER_PED_ID=function() return 1 end, PLAYER_ID=function() return 0 end,
  GET_HASH_KEY=function(s) local h=1 for i=1,#s do h=(h*31+s:byte(i))%1000003 end return h end,
@@ -14,11 +15,14 @@ local F={GET_GAME_TIMER=function() return T end, PLAYER_PED_ID=function() return
  DOES_ENTITY_EXIST=function(i) return i==1 or ents[i]~=nil end, IS_ENTITY_DEAD=function() return false end,
  GET_ENTITY_MODEL=function(i) return ents[i] or 5 end, HAS_MODEL_LOADED=function() return true end,
  CREATE_PED=function(t,h) n=n+1; ents[n]=h; return n end, IS_SCREEN_FADED_IN=function() return true end, IS_MODEL_IN_CDIMAGE=function() return true end,
+ ADD_BLIP_FOR_COORD=function() BLIPS=BLIPS+1; return 77 end, SET_BLIP_DISPLAY=function() return true end,
  ADD_TEXT_COMPONENT_SUBSTRING_PLAYER_NAME=function(s) SEEN[s]=true end}
 Native=setmetatable({},{__index=function(_,k) return F[k] or function() return false end end})
 io=nil
 ''')
-L.execute(open('A_COPIER_SUR_PS4/SENTINEL.lua',encoding='utf-8').read())
+script=open('A_COPIER_SUR_PS4/SENTINEL.lua',encoding='utf-8').read().replace(
+    'import("main")', 'SENTINEL_TEST_IMPORT=import; import("main")')
+L.execute(script)
 L.execute('''
 function run(k) for i=1,k do T=T+50; onFrame() end end
 function press(id) keys[id]=true; run(1); keys[id]=nil; run(2) end
@@ -31,6 +35,13 @@ for text in pairs(SEEN) do
 end
 assert(menuSeen, "L1 + R1 did not open the menu")
 assert(startupSeen, "startup notification missing")
+''')
+L.execute('''
+local emergency = SENTINEL_TEST_IMPORT("missions.emergency")
+emergency.start({ owner = "test", opts = {}, suspects = {} })
+assert(BLIPS == 0, "accepting an emergency still creates a map blip")
+''')
+L.execute('''
 press(177)
 SEEN={}
 keys[37]=true; run(1); keys[44]=true; run(1); keys[37]=nil; keys[44]=nil; run(3)

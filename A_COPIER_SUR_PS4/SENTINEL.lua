@@ -2194,7 +2194,6 @@ function X.start(ctx)
     ctx.phase, ctx.since = "travel", E.now
     ctx.label = X.label .. " : " .. ctx.call.name
     local p = ctx.place
-    E.blipCoord("goal", p[2], p[3], p[4], 161, 1, true)
     D.say(ctx.call.call .. ", " .. p[1] .. ". Toutes unités, code 3.")
 end
 
